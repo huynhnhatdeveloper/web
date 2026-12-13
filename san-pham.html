@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sản phẩm | STRIDE</title>
+    <meta
+      name="description"
+      content="STRIDE - cửa hàng giày sneaker chạy bộ, bóng rổ và lifestyle."
+    />
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/tailwind.css" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body class="bg-mist font-sans text-ink antialiased" data-page="products">
+    <div class="bg-ink py-1.5 text-center text-xs text-white">
+      Miễn phí vận chuyển đơn từ 1.500.000₫ · Đổi trả trong 30 ngày · Mã
+      <b>STRIDE10</b> giảm 10%
+    </div>
+    <header
+      class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur"
+    >
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+        <a
+          href="index.html"
+          class="flex items-center gap-2"
+          aria-label="STRIDE trang chủ"
+          ><img src="assets/logo.svg" alt="" class="h-10 w-10" /><span
+            class="font-display text-xl font-bold tracking-wide"
+            >STRIDE</span
+          ></a
+        >
+        <form
+          class="relative mx-auto hidden max-w-xl flex-1 md:block"
+          role="search"
+          id="searchForm"
+          autocomplete="off"
+        >
+          <label class="sr-only" for="q">Tìm kiếm</label>
+          <div
+            class="flex rounded-full bg-gray-100 ring-1 ring-gray-200 focus-within:ring-2 focus-within:ring-brand"
+          >
+            <input
+              id="q"
+              type="search"
+              placeholder="Tìm giày chạy bộ, bóng rổ, lifestyle…"
+              class="w-full bg-transparent px-5 py-2.5 text-sm placeholder:text-gray-400 focus:outline-none"
+            /><button class="px-4 text-gray-500" aria-label="Tìm">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+              </svg>
+            </button>
+          </div>
+          <ul
+            id="sug"
+            class="absolute left-0 right-0 top-12 hidden overflow-hidden rounded-2xl bg-white py-2 shadow-xl ring-1 ring-gray-200"
+          ></ul>
+        </form>
+        <div class="ml-auto flex items-center gap-1 md:ml-0">
+          <a
+            href="san-pham.html?wish=1"
+            class="relative rounded-full p-2.5 hover:bg-gray-100"
+            aria-label="Yêu thích"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"
+              /></svg
+            ><span id="wishCount" class="badge hidden">0</span></a
+          >
+          <a
+            href="gio-hang.html"
+            class="relative rounded-full p-2.5 hover:bg-gray-100"
+            aria-label="Giỏ hàng"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path
+                d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"
+              /></svg
+            ><span id="cartCount" class="badge hidden">0</span></a
+          >
+          <div id="acct" class="flex items-center gap-2"></div>
+          <button
+            id="menuBtn"
+            class="rounded-full p-2 md:hidden"
+            aria-label="Mở menu"
+            aria-expanded="false"
+          >
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav
+        id="menu"
+        class="hidden border-t border-gray-100 md:block"
+        aria-label="Menu chính"
+      >
+        <div
+          class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-2 md:flex-row md:justify-center"
+        >
+          <a
+            href="index.html"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-gray-100 text-gray-700"
+            >Trang chủ</a
+          ><a
+            href="san-pham.html"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-gray-100 bg-ink text-white hover:bg-ink"
+            >Sản phẩm</a
+          ><a
+            href="index.html#flash"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-gray-100 text-gray-700"
+            >Flash sale</a
+          ><a
+            href="don-hang.html"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-gray-100 text-gray-700"
+            >Đơn hàng</a
+          ><a
+            href="lien-he.html"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-gray-100 text-gray-700"
+            >Liên hệ</a
+          >
+          <form
+            class="mt-2 md:hidden"
+            onsubmit="
+              location.href =
+                'san-pham.html?q=' + encodeURIComponent(this.m.value);
+              return false;
+            "
+          >
+            <input
+              name="m"
+              type="search"
+              placeholder="Tìm giày…"
+              class="w-full rounded-full bg-gray-100 px-5 py-2.5 text-sm"
+            />
+          </form>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="bg-gray-100 py-10">
+        <div class="mx-auto max-w-7xl px-4">
+          <h1 id="listTitle" class="font-display text-3xl font-black">
+            Tất cả sản phẩm
+          </h1>
+          <p id="listSub" class="mt-1 text-gray-600"></p>
+        </div>
+      </section>
+      <section
+        class="mx-auto mt-8 grid max-w-7xl gap-8 px-4 lg:grid-cols-[250px_1fr]"
+      >
+        <aside>
+          <button
+            id="fToggle"
+            class="mb-3 w-full rounded-full bg-white py-2.5 text-sm font-bold ring-1 ring-gray-300 lg:hidden"
+          >
+            Bộ lọc
+          </button>
+          <form
+            id="filters"
+            class="hidden space-y-6 rounded-3xl bg-white p-5 ring-1 ring-gray-200 lg:block"
+          >
+            <fieldset>
+              <legend class="font-bold">Danh mục</legend>
+              <div class="mt-2 space-y-1.5 text-sm" id="fCat"></div>
+            </fieldset>
+            <fieldset>
+              <legend class="font-bold">Khoảng giá (₫)</legend>
+              <div class="mt-2 flex items-center gap-2">
+                <input
+                  id="pMin"
+                  type="number"
+                  min="0"
+                  step="100000"
+                  placeholder="Từ"
+                  class="field !py-2 text-sm"
+                /><span>–</span
+                ><input
+                  id="pMax"
+                  type="number"
+                  min="0"
+                  step="100000"
+                  placeholder="Đến"
+                  class="field !py-2 text-sm"
+                />
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="font-bold">Đánh giá</legend>
+              <div class="mt-2 space-y-1.5 text-sm" id="fRate"></div>
+            </fieldset>
+            <fieldset>
+              <legend class="font-bold">Size</legend>
+              <div class="mt-2 flex flex-wrap gap-2" id="fSize"></div>
+            </fieldset>
+            <label class="flex items-center gap-2 text-sm font-semibold"
+              ><input
+                type="checkbox"
+                id="fSale"
+                class="h-4 w-4 accent-blue-600"
+              />
+              Đang giảm giá</label
+            >
+            <button
+              type="button"
+              id="fReset"
+              class="w-full rounded-full py-2 text-sm font-bold ring-1 ring-gray-300 hover:bg-gray-100"
+            >
+              Xóa bộ lọc
+            </button>
+          </form>
+        </aside>
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p id="count" class="text-sm text-gray-600"></p>
+            <div class="flex items-center gap-2">
+              <label for="sort" class="text-sm font-semibold">Sắp xếp</label
+              ><select
+                id="sort"
+                class="rounded-full bg-white px-4 py-2 text-sm ring-1 ring-gray-300"
+              >
+                <option value="pop">Phổ biến</option>
+                <option value="new">Mới nhất</option>
+                <option value="sold">Bán chạy</option>
+                <option value="asc">Giá thấp đến cao</option>
+                <option value="desc">Giá cao đến thấp</option>
+              </select>
+            </div>
+          </div>
+          <div
+            id="grid"
+            class="mt-5 grid grid-cols-2 gap-4 xl:grid-cols-3"
+          ></div>
+          <p id="empty" class="mt-10 hidden text-center text-gray-500">
+            Không có sản phẩm nào khớp. Thử bỏ bớt bộ lọc.
+          </p>
+          <nav
+            id="pager"
+            class="mt-8 flex flex-wrap justify-center gap-2"
+            aria-label="Phân trang"
+          ></nav>
+        </div>
+      </section>
+    </main>
+    <footer class="mt-24 bg-ink text-white/80">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <img src="assets/logo.svg" alt="" class="h-10 w-10" /><span
+              class="font-display text-xl font-bold text-white"
+              >STRIDE</span
+            >
+          </div>
+          <p class="mt-4 text-sm leading-relaxed">
+            Giày sneaker chính hãng cho người chạy bộ, dân bóng rổ và phong cách
+            đường phố.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-display text-sm text-white">Mua sắm</h4>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>
+              <a class="hover:text-white" href="san-pham.html"
+                >Tất cả sản phẩm</a
+              >
+            </li>
+            <li>
+              <a class="hover:text-white" href="san-pham.html?cat=Chạy bộ"
+                >Giày chạy bộ</a
+              >
+            </li>
+            <li>
+              <a class="hover:text-white" href="san-pham.html?cat=Bóng rổ"
+                >Giày bóng rổ</a
+              >
+            </li>
+            <li>
+              <a class="hover:text-white" href="san-pham.html?cat=Lifestyle"
+                >Lifestyle</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-sm text-white">Hỗ trợ</h4>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>
+              <a class="hover:text-white" href="don-hang.html"
+                >Theo dõi đơn hàng</a
+              >
+            </li>
+            <li>Đổi trả trong 30 ngày</li>
+            <li>Bảo hành 6 tháng</li>
+            <li><a class="hover:text-white" href="lien-he.html">Liên hệ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-sm text-white">Liên hệ</h4>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li>123 Nguyễn Huệ, Quận 1, TP.HCM</li>
+            <li>Hotline: 1900 6868</li>
+            <li>hello@stride.vn</li>
+            <li>8:00 – 21:30 mỗi ngày</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-5 text-center text-xs">
+        © 2026 STRIDE. Bài tập thiết kế web – HTML, CSS và Tailwind.
+      </div>
+    </footer>
+    <button
+      id="toTop"
+      class="fixed bottom-6 right-6 z-40 hidden h-12 w-12 place-items-center rounded-full bg-ink text-white shadow-xl hover:bg-brand"
+      aria-label="Lên đầu trang"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <path d="m6 15 6-6 6 6" />
+      </svg>
+    </button>
+    <div
+      id="modal"
+      class="fixed inset-0 z-[70] hidden place-items-center bg-black/50 p-4"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        id="modalBox"
+        class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl"
+      ></div>
+    </div>
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-24 left-1/2 z-[80] -translate-x-1/2 translate-y-20 rounded-full bg-ink px-6 py-3 text-sm font-bold text-white opacity-0 shadow-2xl transition duration-300"
+      role="status"
+    ></div>
+    <script src="assets/data.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

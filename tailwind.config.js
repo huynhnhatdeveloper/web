@@ -1,0 +1,1 @@
+module.exports={content:['./*.html','./assets/*.js'],theme:{extend:{colors:{brand:'#2563EB',ink:'#111827',mist:'#F9FAFB',sale:'#EF4444'},fontFamily:{display:['Unbounded','sans-serif'],sans:['Manrope','sans-serif']}}}}
